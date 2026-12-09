@@ -68,12 +68,17 @@ class BootstrapTests(unittest.TestCase):
                 bootstrap.install(home)
                 arena = home / ".codex" / "skills" / "arena-review" / "SKILL.md"
                 alerts = home / ".codex" / "skills" / "owner-alerts" / "SKILL.md"
+                commerce = home / ".codex" / "skills" / "web-commerce"
+                self.assertTrue((commerce / "SKILL.md").is_file())
+                self.assertTrue((commerce / "references" / "upstream.md").is_file())
                 arena.write_bytes(b"private arena customization\n")
                 alerts.write_bytes(b"private owner-alert customization\n")
+                (commerce / "SKILL.md").write_bytes(b"private commerce customization\n")
                 bootstrap.install(home)
             self.assertEqual(run.call_count, 2)
             self.assertEqual(arena.read_bytes(), b"private arena customization\n")
             self.assertEqual(alerts.read_bytes(), b"private owner-alert customization\n")
+            self.assertEqual((commerce / "SKILL.md").read_bytes(), b"private commerce customization\n")
             for call in run.call_args_list:
                 self.assertEqual(call.args[0][:2], ["npm", "ci"])
             self.assertTrue((home / ".local" / "bin" / "rtk").is_symlink())
@@ -81,10 +86,11 @@ class BootstrapTests(unittest.TestCase):
             self.assertTrue((home / ".codex" / "skills" / "agent-toolkit" / "SKILL.md").is_file())
             self.assertTrue((home / ".codex" / "skills" / "arena-review" / "SKILL.md").is_file())
             self.assertTrue((home / ".codex" / "skills" / "owner-alerts" / "SKILL.md").is_file())
-            self.assertEqual((home / ".codex" / "config.toml").read_text().count("[mcp_servers.ruflo]"), 1)
+            config = (home / ".codex" / "config.toml").read_text()
+            self.assertEqual(set(bootstrap.tomllib.loads(config)["mcp_servers"]), {"ruflo", "codebase_memory"})
             self.assertFalse((home / ".codex" / "auth.json").exists())
-            self.assertNotIn("owner-alerts", (home / ".codex" / "config.toml").read_text())
-            self.assertNotIn("phone", (home / ".codex" / "config.toml").read_text().lower())
+            self.assertNotIn("owner-alerts", config)
+            self.assertNotIn("phone", config.lower())
 
 
 if __name__ == "__main__":

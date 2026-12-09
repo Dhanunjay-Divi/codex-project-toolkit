@@ -43,5 +43,6 @@ For a new project, the installed guidance asks once whether the owner wants acti
 - [Arena skill](https://github.com/Jakeschincariol/arena-skill) inspired the original Codex-native `arena-review` guidance. Upstream Claude Code `/arena`, its fixed-size tournament and runtime are not bundled.
 - [imsg](https://github.com/openclaw/imsg) is documentation for optional owner-approved Messages.app sends. This toolkit does not bundle or install the CLI, request macOS permissions, or read Messages history.
 - UI/UX Pro Max and Ponytail Review are optional, task-specific skills. Pinky, NOOP, Bluey, and other project operating skills remain specific to their own repos and are not bundled here.
+- [Web Commerce](payload/skills/web-commerce/SKILL.md) guides storefront implementation and verification. Its [reference catalog](payload/skills/web-commerce/references/upstream.md) records reviewed revisions of design and review skills, project repositories, and optional MCP integrations.
 
 The source pins and checksums are in [manifest.json](manifest.json); included upstream license files remain in `payload/`. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

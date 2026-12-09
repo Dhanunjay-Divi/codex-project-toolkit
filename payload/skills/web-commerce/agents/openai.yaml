@@ -1,0 +1,4 @@
+interface:
+  display_name: "Web Commerce"
+  short_description: "Build and verify web checkout and commerce flows"
+  default_prompt: "Use $web-commerce to build or verify this commerce flow."

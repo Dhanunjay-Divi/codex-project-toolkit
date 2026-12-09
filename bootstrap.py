@@ -193,7 +193,7 @@ def install(home):
         print("Keeping existing RTK command:", link)
     else:
         link.symlink_to(base / "rtk-wrapper.py")
-    for skill in ("ui-ux-pro-max", "ponytail-review", "agent-toolkit", "arena-review", "owner-alerts"):
+    for skill in ("ui-ux-pro-max", "ponytail-review", "agent-toolkit", "arena-review", "owner-alerts", "web-commerce"):
         copy_tree_if_absent(payload / "skills" / skill, home / ".codex" / "skills" / skill)
     copy_tree_if_absent(payload / "agency-agents", base / "agency-agents")
     configure_codex(home / ".codex", base)
