@@ -1,6 +1,7 @@
 import hashlib
 import io
 import os
+import re
 import tarfile
 import tempfile
 import unittest
@@ -69,16 +70,21 @@ class BootstrapTests(unittest.TestCase):
                 arena = home / ".codex" / "skills" / "arena-review" / "SKILL.md"
                 alerts = home / ".codex" / "skills" / "owner-alerts" / "SKILL.md"
                 commerce = home / ".codex" / "skills" / "web-commerce"
+                starter = home / ".codex" / "skills" / "project-starter"
                 self.assertTrue((commerce / "SKILL.md").is_file())
                 self.assertTrue((commerce / "references" / "upstream.md").is_file())
+                self.assertTrue((starter / "SKILL.md").is_file())
+                self.assertTrue((starter / "references" / "tool-catalog.md").is_file())
                 arena.write_bytes(b"private arena customization\n")
                 alerts.write_bytes(b"private owner-alert customization\n")
                 (commerce / "SKILL.md").write_bytes(b"private commerce customization\n")
+                (starter / "SKILL.md").write_bytes(b"private starter customization\n")
                 bootstrap.install(home)
             self.assertEqual(run.call_count, 2)
             self.assertEqual(arena.read_bytes(), b"private arena customization\n")
             self.assertEqual(alerts.read_bytes(), b"private owner-alert customization\n")
             self.assertEqual((commerce / "SKILL.md").read_bytes(), b"private commerce customization\n")
+            self.assertEqual((starter / "SKILL.md").read_bytes(), b"private starter customization\n")
             for call in run.call_args_list:
                 self.assertEqual(call.args[0][:2], ["npm", "ci"])
             self.assertTrue((home / ".local" / "bin" / "rtk").is_symlink())
@@ -86,11 +92,29 @@ class BootstrapTests(unittest.TestCase):
             self.assertTrue((home / ".codex" / "skills" / "agent-toolkit" / "SKILL.md").is_file())
             self.assertTrue((home / ".codex" / "skills" / "arena-review" / "SKILL.md").is_file())
             self.assertTrue((home / ".codex" / "skills" / "owner-alerts" / "SKILL.md").is_file())
+            self.assertTrue((home / ".codex" / "skills" / "project-starter" / "SKILL.md").is_file())
             config = (home / ".codex" / "config.toml").read_text()
             self.assertEqual(set(bootstrap.tomllib.loads(config)["mcp_servers"]), {"ruflo", "codebase_memory"})
             self.assertFalse((home / ".codex" / "auth.json").exists())
             self.assertNotIn("owner-alerts", config)
             self.assertNotIn("phone", config.lower())
+
+    def test_project_starter_catalog_is_pinned_and_non_activating(self):
+        catalog = (bootstrap.SOURCE / "payload" / "skills" / "project-starter" /
+                   "references" / "tool-catalog.md").read_text()
+        for candidate in (
+            "Superpowers", "Anthropic frontend-design", "Vercel React Best Practices",
+            "Trail of Bits", "skill-creator", "GitHub Spec Kit", "shadcn/ui",
+            "Coolify", "PocketBase", "Better Auth", "Context7", "Chrome DevTools MCP",
+            "Playwright MCP", "GitHub MCP", "Supabase MCP",
+        ):
+            self.assertIn(candidate, catalog)
+        urls = re.findall(r"https?://[^)\s]+", catalog)
+        self.assertTrue(urls)
+        self.assertFalse(any("@latest" in url or "/latest" in url for url in urls))
+        self.assertIn("No global installation", catalog)
+        self.assertIn("No production attachment", catalog)
+        self.assertIn("defensive review", catalog.lower())
 
 
 if __name__ == "__main__":
