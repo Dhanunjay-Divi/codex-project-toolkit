@@ -34,6 +34,8 @@ If another tool is already installed, the installer leaves it in place. Check `~
 
 ## Start projects with a scoped tool route
 
+If you already use the toolkit, add only Project Starter with `python3 bootstrap.py install-starter`. This leaves your current MCP configuration and other skills in place. Open a new chat to discover the skill.
+
 Use the installed [Project Starter](payload/skills/project-starter/SKILL.md) guidance when beginning a project or a material feature. It turns a request into an explicit acceptance and rollback plan, then routes only the work that applies: existing UI/UX Pro Max and Vercel guidance for interfaces, a pinned frontend-design reference for visual direction, local-fixture browser checks through the user-selected browser app or Playwright, and the already connected native GitHub integration for repository state.
 
 The [starter catalog](payload/skills/project-starter/references/tool-catalog.md) is a versioned review index for the candidate skills, repositories, and MCPs. It is not an install list. GitHub Spec Kit, shadcn/ui, Coolify, PocketBase, Better Auth, Context7, Chrome DevTools MCP, Playwright MCP, GitHub MCP, and Supabase MCP remain optional and are activated only for a concrete project need. No catalog entry adds an active MCP configuration, installs globally, attaches production, imports credentials, or runs an upstream script. Trail of Bits guidance is limited to defensive review; it must not be used for exploit development or offensive automation.

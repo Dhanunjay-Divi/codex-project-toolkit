@@ -99,6 +99,24 @@ class BootstrapTests(unittest.TestCase):
             self.assertNotIn("owner-alerts", config)
             self.assertNotIn("phone", config.lower())
 
+    def test_starter_only_preserves_existing_setup(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            home = Path(temporary)
+            codex = home / ".codex"
+            codex.mkdir()
+            config = codex / "config.toml"
+            config.write_text('[mcp_servers.existing]\ncommand = "existing-tool"\n')
+            guidance = codex / "AGENTS.md"
+            guidance.write_text("Existing project guidance.")
+            target = bootstrap.install_starter(home)
+            self.assertTrue((target / "references" / "tool-catalog.md").is_file())
+            (target / "SKILL.md").write_text("Local customization.")
+            self.assertEqual(bootstrap.install_starter(home), target)
+            self.assertEqual((target / "SKILL.md").read_text(), "Local customization.")
+            self.assertEqual(config.read_text(), '[mcp_servers.existing]\ncommand = "existing-tool"\n')
+            self.assertEqual(guidance.read_text(), "Existing project guidance.")
+            self.assertFalse((home / ".local").exists())
+
     def test_project_starter_catalog_is_pinned_and_non_activating(self):
         catalog = (bootstrap.SOURCE / "payload" / "skills" / "project-starter" /
                    "references" / "tool-catalog.md").read_text()

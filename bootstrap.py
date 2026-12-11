@@ -166,6 +166,14 @@ def configure_codex(codex_dir, install_dir):
         rtk_doc.write_text(RTK_NOTE)
 
 
+def install_starter(home):
+    """Add only the bundled Project Starter skill to an existing setup."""
+    source = SOURCE / "payload" / "skills" / "project-starter"
+    target = home / ".codex" / "skills" / "project-starter"
+    copy_tree_if_absent(source, target)
+    return target
+
+
 def install(home):
     ensure_platform()
     payload = SOURCE / "payload"
@@ -194,8 +202,9 @@ def install(home):
         print("Keeping existing RTK command:", link)
     else:
         link.symlink_to(base / "rtk-wrapper.py")
-    for skill in ("ui-ux-pro-max", "ponytail-review", "agent-toolkit", "arena-review", "owner-alerts", "web-commerce", "project-starter"):
+    for skill in ("ui-ux-pro-max", "ponytail-review", "agent-toolkit", "arena-review", "owner-alerts", "web-commerce"):
         copy_tree_if_absent(payload / "skills" / skill, home / ".codex" / "skills" / skill)
+    install_starter(home)
     copy_tree_if_absent(payload / "agency-agents", base / "agency-agents")
     configure_codex(home / ".codex", base)
     print("Installed. Restart Codex or open a new chat to load the MCP servers and skills.")
@@ -204,13 +213,15 @@ def install(home):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("install", "check"))
+    parser.add_argument("command", choices=("install", "install-starter", "check"))
     args = parser.parse_args()
     if args.command == "check":
         ensure_platform()
         for key in ("rtk", "codebaseMemory"):
             print(key, MANIFEST[key]["version"], MANIFEST[key]["url"])
         print("Ruflo lockfile verified:", sha256(SOURCE / "payload" / "ruflo-3.41.2" / "package-lock.json") == MANIFEST["ruflo"]["packageLockSha256"])
+    elif args.command == "install-starter":
+        print("Project Starter:", install_starter(Path.home()))
     else:
         install(Path.home())
 
