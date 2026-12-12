@@ -32,6 +32,16 @@ Ruflo receives an explicit `project_root`. Codebase Memory and RTK resolve the c
 
 If another tool is already installed, the installer leaves it in place. Check `~/.codex/config.toml` and `~/.local/bin/rtk` if you previously customized these names. The two MCP commands are intentionally replaced with project-scoped launchers. No automatic model calls, repo hooks, global command rewriting, or hidden background agent loops are installed.
 
+## Start projects with a scoped tool route
+
+If you already use the toolkit, add only Project Starter with `python3 bootstrap.py install-starter`. This leaves your current MCP configuration and other skills in place. Open a new chat to discover the skill.
+
+Use the installed [Project Starter](payload/skills/project-starter/SKILL.md) guidance when beginning a project or a material feature. It turns a request into an explicit acceptance and rollback plan, then routes only the work that applies: existing UI/UX Pro Max and Vercel guidance for interfaces, a pinned frontend-design reference for visual direction, local-fixture browser checks through the user-selected browser app or Playwright, and the already connected native GitHub integration for repository state.
+
+For existing projects, start with the current revision and its tests. For a phased migration, run shared client and data fixtures against the baseline and candidate, then rehearse the rollback with disposable data before changing traffic.
+
+The [starter catalog](payload/skills/project-starter/references/tool-catalog.md) is a versioned review index for the candidate skills, repositories, and MCPs. It is not an install list. GitHub Spec Kit, shadcn/ui, Coolify, PocketBase, Better Auth, Context7, Chrome DevTools MCP, Playwright MCP, GitHub MCP, and Supabase MCP remain optional and are activated only for a concrete project need. No catalog entry adds an active MCP configuration, installs globally, attaches production, imports credentials, or runs an upstream script. Trail of Bits guidance is limited to defensive review; it must not be used for exploit development or offensive automation.
+
 For a new project, the installed guidance asks once whether the owner wants actionable blocker/input alerts by iMessage and, if so, which phone number is approved. A refusal leaves alerts off. Any approved destination belongs in private per-project configuration outside Git, not in this toolkit repository or global guidance. The optional external `imsg` CLI is not installed or invoked by `bootstrap.py`; actual sending needs the owner's separate setup, permission and authorization. No background monitoring is created.
 
 ## Included references
@@ -44,5 +54,6 @@ For a new project, the installed guidance asks once whether the owner wants acti
 - [imsg](https://github.com/openclaw/imsg) is documentation for optional owner-approved Messages.app sends. This toolkit does not bundle or install the CLI, request macOS permissions, or read Messages history.
 - UI/UX Pro Max and Ponytail Review are optional, task-specific skills. Pinky, NOOP, Bluey, and other project operating skills remain specific to their own repos and are not bundled here.
 - [Web Commerce](payload/skills/web-commerce/SKILL.md) guides storefront implementation and verification. Its [reference catalog](payload/skills/web-commerce/references/upstream.md) records reviewed revisions of design and review skills, project repositories, and optional MCP integrations.
+- [Project Starter](payload/skills/project-starter/SKILL.md) selects only the relevant existing guidance or catalog entry at project kickoff and records acceptance evidence plus a rollback boundary.
 
 The source pins and checksums are in [manifest.json](manifest.json); included upstream license files remain in `payload/`. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

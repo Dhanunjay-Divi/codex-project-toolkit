@@ -31,6 +31,7 @@ Use Ruflo for decisions and task metadata with the canonical absolute `project_r
 Use Codebase Memory only after attaching a project; its index is private to that project.
 Use RTK selectively for noisy, low-risk shell output. Keep raw test and security output when exact evidence matters.
 Load skills only when relevant. Agency Agents is a role-reference library, not an automatic workforce.
+At project kickoff, read the project-starter skill for a scoped route to design, specifications, browser checks, GitHub, defensive review, and optional services. Reuse connected native tools; do not install, configure, or activate a catalog item unless the owner separately authorizes it.
 Use arena-review for difficult unresolved decisions involving actual native concurrency. When owner intervention is needed, use owner-alerts guidance; onboarding may ask for a phone/permission once, keep it private to that project, and never place it in Git.
 Notify the owner and bold any recommendation to change the chat model or reasoning level; do not claim an unsupported automatic switch.
 Do not copy credentials, tasks, memory, or indexes across projects or accounts.
@@ -165,6 +166,14 @@ def configure_codex(codex_dir, install_dir):
         rtk_doc.write_text(RTK_NOTE)
 
 
+def install_starter(home):
+    """Add only the bundled Project Starter skill to an existing setup."""
+    source = SOURCE / "payload" / "skills" / "project-starter"
+    target = home / ".codex" / "skills" / "project-starter"
+    copy_tree_if_absent(source, target)
+    return target
+
+
 def install(home):
     ensure_platform()
     payload = SOURCE / "payload"
@@ -195,6 +204,7 @@ def install(home):
         link.symlink_to(base / "rtk-wrapper.py")
     for skill in ("ui-ux-pro-max", "ponytail-review", "agent-toolkit", "arena-review", "owner-alerts", "web-commerce"):
         copy_tree_if_absent(payload / "skills" / skill, home / ".codex" / "skills" / skill)
+    install_starter(home)
     copy_tree_if_absent(payload / "agency-agents", base / "agency-agents")
     configure_codex(home / ".codex", base)
     print("Installed. Restart Codex or open a new chat to load the MCP servers and skills.")
@@ -203,13 +213,15 @@ def install(home):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("install", "check"))
+    parser.add_argument("command", choices=("install", "install-starter", "check"))
     args = parser.parse_args()
     if args.command == "check":
         ensure_platform()
         for key in ("rtk", "codebaseMemory"):
             print(key, MANIFEST[key]["version"], MANIFEST[key]["url"])
         print("Ruflo lockfile verified:", sha256(SOURCE / "payload" / "ruflo-3.41.2" / "package-lock.json") == MANIFEST["ruflo"]["packageLockSha256"])
+    elif args.command == "install-starter":
+        print("Project Starter:", install_starter(Path.home()))
     else:
         install(Path.home())
 
