@@ -5,7 +5,7 @@ description: Route a new project or material feature through the smallest releva
 
 # Project Starter
 
-Use this at project kickoff or before a material feature. Start with the repository's instructions, current stack, and the owner's request. Do not turn the catalog into a default toolchain.
+Use this at project kickoff or before a material feature. Start with the repository's instructions, current stack, and the owner's request. Check the repository's test commands and available connectors before evaluating another tool.
 
 ## Make the route explicit
 
@@ -14,7 +14,8 @@ Write a compact decision record before implementation:
 1. The user journey or operational outcome, the acceptance scenarios, and the local/test evidence that will prove them.
 2. The selected route and why existing tooling is insufficient or sufficient.
 3. The precise versioned source being consulted, if any; use the catalog links rather than an unpinned branch or `@latest`.
-4. The rollback boundary: the commit, migration reversal, feature flag, or deployment procedure that returns to the previous state. If nothing is installed or activated, say that the rollback is no-op.
+4. The current baseline for existing projects. Record the revision and run the relevant checks before changing behavior. Use the same fixture and assertions to compare the candidate, including existing clients and data when they are in scope.
+5. The rollback boundary: the commit, migration reversal, feature flag, or deployment procedure that returns to the previous state. If nothing is installed or activated, say that the rollback is no-op.
 
 Use the smallest applicable route:
 
@@ -28,6 +29,7 @@ Use the smallest applicable route:
 | UI components | Evaluate selected shadcn/ui primitives against the existing stack and keyboard behavior. | Component-level visual and interaction checks. |
 | Authentication or data backend | Compare Better Auth, PocketBase, and Supabase only for a concrete architecture decision. Make identity ownership and authorization enforcement explicit. | Test/dev configuration and authorization checks; no credentials or production attachment. |
 | Self-hosting | Consider Coolify only after the environment, persistence, TLS, backups, and rollback owner are defined. | A non-production deployment plan and recovery check. |
+| Phased service migration | Use the repository's existing contract fixtures and deployment tools. Keep the current service and data compatible while the new path is opt-in. | Baseline and candidate results, migration replay, and evidence that the old routing or binary can still be restored. |
 | Security or requirements review | Use Trail of Bits references strictly for defensive review and spec-to-code traceability. | Evidence-backed findings and regression checks; no exploit development or offensive automation. |
 | Reusable guidance | Use the locally bundled skill-creator to revise a skill, then run its validator. | Validator output and a narrow regression test. |
 
