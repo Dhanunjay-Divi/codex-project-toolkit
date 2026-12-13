@@ -68,6 +68,10 @@ class BootstrapTests(unittest.TestCase):
                 bootstrap.install(home)
                 arena = home / ".codex" / "skills" / "arena-review" / "SKILL.md"
                 alerts = home / ".codex" / "skills" / "owner-alerts" / "SKILL.md"
+                starter = home / ".codex" / "skills" / "project-starter"
+                self.assertTrue((starter / "SKILL.md").is_file())
+                self.assertTrue((starter / "references" / "tool-catalog.md").is_file())
+                (starter / "SKILL.md").write_bytes(b"private starter customization\n")
                 commerce = home / ".codex" / "skills" / "web-commerce"
                 self.assertTrue((commerce / "SKILL.md").is_file())
                 self.assertTrue((commerce / "references" / "upstream.md").is_file())
@@ -76,6 +80,7 @@ class BootstrapTests(unittest.TestCase):
                 (commerce / "SKILL.md").write_bytes(b"private commerce customization\n")
                 bootstrap.install(home)
             self.assertEqual(run.call_count, 2)
+            self.assertEqual((starter / "SKILL.md").read_bytes(), b"private starter customization\n")
             self.assertEqual(arena.read_bytes(), b"private arena customization\n")
             self.assertEqual(alerts.read_bytes(), b"private owner-alert customization\n")
             self.assertEqual((commerce / "SKILL.md").read_bytes(), b"private commerce customization\n")

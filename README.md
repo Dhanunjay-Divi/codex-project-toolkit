@@ -34,6 +34,10 @@ If another tool is already installed, the installer leaves it in place. Check `~
 
 For a new project, the installed guidance asks once whether the owner wants actionable blocker/input alerts by iMessage and, if so, which phone number is approved. A refusal leaves alerts off. Any approved destination belongs in private per-project configuration outside Git, not in this toolkit repository or global guidance. The optional external `imsg` CLI is not installed or invoked by `bootstrap.py`; actual sending needs the owner's separate setup, permission and authorization. No background monitoring is created.
 
+## Project kickoff
+
+Use [Project Starter](payload/skills/project-starter/SKILL.md) to choose acceptance checks and a release workflow for a new project or major change. Its [tool catalog](payload/skills/project-starter/references/tool-catalog.md) records pinned, optional references for specs, design, browser testing, and architecture. The installer adds the guidance and catalog. Use connected tools and the project's existing test harness for execution.
+
 ## Included references
 
 - [Ruflo](https://github.com/ruvnet/ruflo) is pinned by its npm lockfile; the local MCP facade only exposes an allowlisted memory/task subset.
